@@ -139,6 +139,7 @@ api_sources:
       - "4934411"    # 8 (découverte du 2026-11-08)
       - "1100047"    # 3 (découverte du 2026-11-15)
       - "41454951"   # 1 (découverte du 2026-11-29)
+      - "86244142"   # 1 (découverte du 2026-11-29)
     max_agendas: 50
     page_size: 100
     max_pages: 10
