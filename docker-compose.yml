@@ -1,3 +1,5 @@
+# Ports ouverts sur 127.0.0.1 seulement (31/12/2026) : ce poste y accède, pas le
+# réseau local. Le frontend tourne avec le serveur de développement (Vite).
 services:
   db:
     image: pgvector/pgvector:pg16
@@ -7,7 +9,7 @@ services:
       POSTGRES_USER: ${POSTGRES_USER}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
     ports:
-      - "5432:5432"
+      - "127.0.0.1:5432:5432"
     volumes:
       - pgdata:/var/lib/postgresql/data
       # Schéma SortirIA : exécuté automatiquement au premier démarrage d'une
@@ -30,7 +32,7 @@ services:
       --backend-store-uri sqlite:////mlflow/mlflow.db
       --artifacts-destination /mlflow/artifacts --serve-artifacts
     ports:
-      - "5000:5000"
+      - "127.0.0.1:5000:5000"
     volumes:
       - mlflowdata:/mlflow
 
@@ -51,7 +53,7 @@ services:
       AZURE_PG_USER: ${AZURE_PG_USER:-grafana_lecture}
       AZURE_PG_PASSWORD: ${AZURE_PG_PASSWORD:-}
     ports:
-      - "3001:3000"   # 3001 : le port 3000 est souvent pris (autre Grafana)
+      - "127.0.0.1:3001:3000"   # 3001 : le port 3000 est souvent pris (autre Grafana)
     volumes:
       - ./monitoring/grafana/provisioning:/etc/grafana/provisioning:ro
       - grafanadata:/var/lib/grafana
@@ -74,7 +76,7 @@ services:
       # Dans docker, la base s'appelle « db » (et non localhost).
       DATABASE_URL: postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB}
     ports:
-      - "8010:8000"
+      - "127.0.0.1:8010:8000"
     depends_on:
       db:
         condition: service_healthy
@@ -86,7 +88,7 @@ services:
       dockerfile: Dockerfile
     container_name: sortiria_frontend
     ports:
-      - "4210:4200"
+      - "127.0.0.1:4210:4200"
     depends_on:
       - api
 
