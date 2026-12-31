@@ -1,4 +1,5 @@
 import {
+    ChangeDetectionStrategy,
     Component,
     DestroyRef,
     HostListener,
@@ -162,6 +163,8 @@ function newSessionId(): string {
 // # Composant
 
 @Component({
+    // Angular 22 : OnPush est devenu le défaut ; on garde le comportement d'avant.
+    changeDetection: ChangeDetectionStrategy.Eager,
     selector: 'app-root',
     standalone: true,
     templateUrl: './app.component.html',

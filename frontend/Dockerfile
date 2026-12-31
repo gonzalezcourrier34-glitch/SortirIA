@@ -1,7 +1,7 @@
 # Interface SortirIA (Angular), reprise du Dockerfile de Chess Agent (projet 13).
 # Dans docker compose, l'API s'appelle « api » : on utilise proxy.docker.json.
 
-FROM node:20-alpine
+FROM node:22-alpine
 
 
 # Application
