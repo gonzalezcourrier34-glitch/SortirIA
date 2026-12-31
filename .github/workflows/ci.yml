@@ -3,7 +3,7 @@
 # =============================================================================
 #
 # Provenance : structure reprise de la CI de Chess Agent (projet 13),
-# simplifiée pour SortirIA (pas de Milvus, Ollama ni Angular ici).
+# simplifiée pour SortirIA (pas de Milvus ni Ollama ici).
 #
 # À chaque push ou Pull Request, ce workflow vérifie que :
 #   1. le code respecte les règles de qualité (Ruff) ;
@@ -11,7 +11,8 @@
 #   3. l'image Docker de l'API se construit ;
 #   4. la documentation MkDocs se construit sans erreur ;
 #   5. la recherche respecte toujours les contraintes (≥ 95 %) sur une base
-#      de test figée (16/10/2026).
+#      de test figée (16/10/2026) ;
+#   6. l'interface Angular se compile et ses tests passent (31/12/2026).
 #
 # Si une étape échoue, la CI est rouge et la CD ne publie rien.
 #
@@ -175,3 +176,30 @@ jobs:
             eval_pratique.json
             eval_moments.json
           if-no-files-found: ignore
+
+  # ---------------------------------------------------------------------------
+  # 6. Interface Angular (31/12/2026)
+  # ---------------------------------------------------------------------------
+  # Sans ce job, une mise à jour de dépendances du frontend était verte sans
+  # avoir été compilée : l'erreur n'apparaissait que dans la CD. Même version
+  # de Node et même commande de build que la CD.
+  frontend:
+    name: Frontend (Angular)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    env:
+      NG_CLI_ANALYTICS: "false"
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+      - name: Build
+        run: npx ng build
+      - name: Tests
+        run: npx ng test --watch=false
